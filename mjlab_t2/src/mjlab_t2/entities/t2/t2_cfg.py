@@ -1,10 +1,10 @@
-# suppress because param unpacking **DELAY_PARAM in BoosterActuatorCfg
+# suppress because param unpacking **DELAY_PARAMS in BoosterActuatorCfg
 # pyright: reportArgumentType=false
 
-import math
-from typing import TypedDict
-
 import mujoco
+
+from pathlib import Path
+from mjlab.entity import EntityCfg, EntityArticulationInfoCfg
 
 from .actuators import BoosterMotorSpec, BoosterActuatorCfg, get_para_motor_spec
 from .actuators import (
@@ -16,16 +16,16 @@ from .actuators import (
     ANKLE_PARA
 )
 
-from pathlib import Path
-from mjlab.entity import EntityCfg, EntityArticulationInfoCfg
-
 T2_HANDS_XML = Path(__file__).parent / "xmls" / "t2_revo2_hands.xml"
 T2_XML = Path(__file__).parent / "xmls" / "t2.xml"
 
-MAX_ACTUATOR_DELAY = 8
-MIN_ACTUATOR_DELAY = 2
+# from booster train + booster mjlab
+DELAY_MAX = 8
+DELAY_MIN = 2
+# from booster mjlab
+DELAY_HOLD_PROB = 0.3
 
-DELAY_PARAM = {"delay_max_lag": MAX_ACTUATOR_DELAY, "delay_min_lag": MIN_ACTUATOR_DELAY}
+DELAY_PARAMS = {"delay_max_lag": DELAY_MAX, "delay_min_lag": DELAY_MIN, "delay_hold_prob": DELAY_HOLD_PROB}
 
 T2_BASE_ACTUATORS: dict[BoosterMotorSpec, tuple[str, ...]] = {
     B4522_35: (
@@ -62,7 +62,7 @@ def _generate_actuators(spec_targets: dict[BoosterMotorSpec, tuple[str, ...]],) 
         BoosterActuatorCfg(
             motor_spec=spec, 
             target_names_expr=targets, 
-            **DELAY_PARAM
+            **DELAY_PARAMS
         ) for spec, targets in spec_targets.items()
     )
 
@@ -92,9 +92,8 @@ def get_t2_cfg(with_hands: bool = False):
             joint_vel={".*": 0.0},
         ),
         articulation=EntityArticulationInfoCfg(
-            actuators=(
-                _generate_actuators(T2_BASE_ACTUATORS)
-            ),
+            soft_joint_pos_limit_factor=0.9,
+            actuators=_generate_actuators(T2_BASE_ACTUATORS)
         ),
     )
 

@@ -15,9 +15,9 @@ from mjlab.actuator.pd_actuator import pd_torque
 @dataclass(kw_only=True, frozen=True)
 class BoosterMotorSpec:
     armature: float
-    """Used to calculate damping, based on spring"""
+    """Motor inertia felt at the joint. Stiffness and damping are calculated from it."""
     effort_limit: float
-    """Max allowed torque at any velocity"""
+    """Max allowed torque before joint velocity reaches knee_point_velocity"""
     velocity_limit: float
     """The point in the velocity curve where torque hits 0. (end of slope)"""
     knee_point_velocity: float
@@ -57,7 +57,6 @@ class BoosterActuatorCfg(IdealPdActuatorCfg):
     knee_point_velocity: float = field(init=False)
 
     def __post_init__(self) -> None:
-        super().__post_init__()
         # get data from spec
         self.armature = self.motor_spec.armature
         self.effort_limit = self.motor_spec.effort_limit
@@ -75,6 +74,9 @@ class BoosterActuatorCfg(IdealPdActuatorCfg):
         # Taken directly from Booster Train
         self.stiffness = self.armature * (2 * math.pi * self.motor_spec.natural_freq)**2
         self.damping = 2 * self.motor_spec.damping_ratio * self.armature * (2 * math.pi * self.motor_spec.natural_freq)
+
+        # last so mjlab can validate
+        super().__post_init__()
 
     def build(self, entity, target_ids, target_names):
         return BoosterActuator(self, entity, target_ids, target_names)
@@ -136,11 +138,19 @@ class BoosterMotorParaSpec:
 
 
 def get_para_motor_spec (base_spec: BoosterMotorSpec, para_spec, serial_index: int) -> BoosterMotorSpec:
+    """
+    serial_index 0 = pitch, 1 = roll
+    booster deploy uses deliberate different damping:
+    waist = 2.754549 (booster train as copied uses pitch = 7.944818, roll = 10.537990)
+    ankle = 2.754549 (booster train as copied uses pitch = 7.216939, roll = 2.681282)
+    """
     return BoosterMotorSpec(
         armature=para_spec.armature_ratio[serial_index] * base_spec.armature,
         effort_limit=para_spec.effort_ratio[serial_index] * base_spec.effort_limit,
         velocity_limit=para_spec.velocity_ratio[serial_index] * base_spec.velocity_limit,
         knee_point_velocity=para_spec.knee_point_velocity_ratio[serial_index] * base_spec.knee_point_velocity,
+        natural_freq=base_spec.natural_freq,
+        damping_ratio=base_spec.damping_ratio
     )
 
 
