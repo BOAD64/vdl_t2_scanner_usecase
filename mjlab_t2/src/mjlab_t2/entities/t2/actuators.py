@@ -30,8 +30,7 @@ class BoosterMotorSpec:
 
 @dataclass(kw_only=True)
 class BoosterActuatorCfg(IdealPdActuatorCfg):
-    r"""
-    Copy of Booster Train custom actuator, Mjlab IdealPdActuatorCfg is nearly identical to IsaacLab DelayedPDActuatorCfg
+    r"""Copy of Booster Train custom actuator, Mjlab IdealPdActuatorCfg is nearly identical to IsaacLab DelayedPDActuatorCfg
     both use the same formulas:
         torque = stiffness * (pos_target - pos) + damping * (vel_target - vel) + effort_target
         torque = clip(torque, -effort_limit, effort_limit)
@@ -138,8 +137,7 @@ class BoosterMotorParaSpec:
 
 
 def get_para_motor_spec (base_spec: BoosterMotorSpec, para_spec, serial_index: int) -> BoosterMotorSpec:
-    """
-    serial_index 0 = pitch, 1 = roll
+    """serial_index 0 = pitch, 1 = roll
     booster deploy uses deliberate different damping:
     waist = 2.754549 (booster train as copied uses pitch = 7.944818, roll = 10.537990)
     ankle = 2.754549 (booster train as copied uses pitch = 7.216939, roll = 2.681282)
@@ -152,51 +150,3 @@ def get_para_motor_spec (base_spec: BoosterMotorSpec, para_spec, serial_index: i
         natural_freq=base_spec.natural_freq,
         damping_ratio=base_spec.damping_ratio
     )
-
-
-# -- CONSTANTS --
-RPM2RADPS = 2 * math.pi / 60
-
-# T2 motor specs from Booster Train.
-B4522_35 = BoosterMotorSpec(
-    effort_limit=22,
-    velocity_limit=177 * RPM2RADPS,
-    knee_point_velocity=122 * RPM2RADPS,
-    armature=0.007209,
-    natural_freq=8,
-)
-B6030_24 = BoosterMotorSpec(
-    effort_limit=74,
-    velocity_limit=224 * RPM2RADPS,
-    knee_point_velocity=110 * RPM2RADPS,
-    armature=0.017,
-    natural_freq=8,
-)
-B6025_24 = BoosterMotorSpec(
-    effort_limit=60,
-    velocity_limit=227 * RPM2RADPS,
-    knee_point_velocity=123 * RPM2RADPS,
-    armature=0.0137,
-    natural_freq=8,
-)
-B7629_22 = BoosterMotorSpec(
-    effort_limit=135,
-    velocity_limit=200 * RPM2RADPS,
-    knee_point_velocity=59 * RPM2RADPS,
-    armature=0.0281,
-    natural_freq=8,
-)
-WAIST_PARA = BoosterMotorParaSpec(
-    effort_ratio=(2.3, 2.4),
-    velocity_ratio=(0.5, 0.4),
-    armature_ratio=(2.884254, 3.825669),
-    knee_point_velocity_ratio=(0.5, 0.4),
-    # natural_freq=8,
-)
-ANKLE_PARA = BoosterMotorParaSpec(
-    effort_ratio=(2.2, 1.2),
-    velocity_ratio=(0.7, 1.0),
-    armature_ratio=(2.620008, 0.9734019),
-    knee_point_velocity_ratio=(0.7, 1.0),
-    # natural_freq=8,
-)

@@ -178,3 +178,33 @@ timestep: parent has 0.002 (default), child has 0.001, keeping parent value
 tolerance: parent has 1e-08 (default), child has 1e-06, keeping parent value
 impratio: parent has 1 (default), child has 10, keeping parent value
 
+WARNING Wed Dec  2 20:41:23 2026: Attach conflict when attaching 'T2_31dof' to 'mjlab scene', policy is 'warning'
+timestep: parent has 0.002 (default), child has 0.001, keeping parent value
+tolerance: parent has 1e-08 (default), child has 1e-06, keeping parent value
+impratio: parent has 1 (default), child has 10, keeping parent value
+
+WARNING Wed Dec  2 20:51:48 2026: Attach conflict when attaching 'T2_31dof' to 'mjlab scene', policy is 'warning'
+timestep: parent has 0.002 (default), child has 0.001, keeping parent value
+tolerance: parent has 1e-08 (default), child has 1e-06, keeping parent value
+impratio: parent has 1 (default), child has 10, keeping parent value
+
+WARNING Wed Dec  2 20:51:59 2026: Attach conflict when attaching 'T2_31dof' to 'mjlab scene', policy is 'warning'
+timestep: parent has 0.002 (default), child has 0.001, keeping parent value
+tolerance: parent has 1e-08 (default), child has 1e-06, keeping parent value
+impratio: parent has 1 (default), child has 10, keeping parent value
+
+WARNING Wed Dec  2 22:02:37 2026: Attach conflict when attaching 'T2_31dof' to 'mjlab scene', policy is 'warning'
+timestep: parent has 0.002 (default), child has 0.001, keeping parent value
+tolerance: parent has 1e-08 (default), child has 1e-06, keeping parent value
+impratio: parent has 1 (default), child has 10, keeping parent value
+
+WARNING Wed Dec  2 22:07:12 2026: Attach conflict when attaching 'T2_31dof' to 'mjlab scene', policy is 'warning'
+timestep: parent has 0.002 (default), child has 0.001, keeping parent value
+tolerance: parent has 1e-08 (default), child has 1e-06, keeping parent value
+impratio: parent has 1 (default), child has 10, keeping parent value
+
+WARNING Wed Dec  2 22:10:17 2026: Attach conflict when attaching 'T2_31dof' to 'mjlab scene', policy is 'warning'
+timestep: parent has 0.002 (default), child has 0.001, keeping parent value
+tolerance: parent has 1e-08 (default), child has 1e-06, keeping parent value
+impratio: parent has 1 (default), child has 10, keeping parent value
+

@@ -11,4 +11,5 @@ In that git you can also find:
 The files for t2 and t2_hands in this repo are open to modification, hence the copy rather then reference to original booster_asset file paths.
 """
 
-from .t2_cfg import get_t2_cfg
+from .t2_cfg import get_t2_cfg, get_action_scale
+from .constants import DEFAULT_NAME
